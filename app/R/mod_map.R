@@ -40,7 +40,8 @@ mod_map_server <- function(id, state, data, config, hover) {
         leaflet::addMapPane("highlight", zIndex = 430) |>
         leaflet::addMapPane("schools", zIndex = 440) |>
         leaflet::fitBounds(b[1], b[2], b[3], b[4]) |>
-        # report the user's own zooms as input$map_user_zoom (see inst/app/js/map_user_zoom.js)
+        # report the user's own zooms (input$map_user_zoom) and hold moves while the map is hidden on another tab
+        # (see inst/app/js/map_user_zoom.js)
         htmlwidgets::onRender(paste(readLines(app_sys("app/js/map_user_zoom.js"), warn = FALSE), collapse = "
 "))
     })

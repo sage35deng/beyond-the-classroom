@@ -4561,7 +4561,7 @@
       "checksum": "74da5a0e87e11bb3d873e2fbfa7ffad5"
     },
     "inst/app/js/map_user_zoom.js": {
-      "checksum": "8c1fa84f33a254f122db6e8eb4cab167"
+      "checksum": "4ff527ee06afa590b3caac39d49e90bf"
     },
     "inst/app/www/favicon.ico": {
       "checksum": "81560d1b906a530c87fa0acbb2f5cca4"
@@ -4648,7 +4648,7 @@
       "checksum": "f980710cf54f5a33ff74d1d3d209c624"
     },
     "R/mod_map.R": {
-      "checksum": "31a08fef07683bef04f4e1e39688001e"
+      "checksum": "02e6eabf4789ef33f47492077260aea9"
     },
     "R/mod_peer_list.R": {
       "checksum": "dae9c4173c7050915f3387c916aa1479"
