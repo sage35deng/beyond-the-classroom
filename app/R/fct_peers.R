@@ -57,7 +57,8 @@ peer_group <- function(data, year, subject, school_id, languages, rule, base_yea
 #' @noRd
 school_year_rows <- function(data, year) {
   m <- data$measures[data$measures$year == year, ]
-  s <- data$schools[, c("school_id", "name", "language", "board_name", "community", "municipality",
-                        "latitude", "longitude")]
+  keep <- c("school_id", "name", "language", "board_name", "community", "municipality", "school_type", "grade_range",
+            "latitude", "longitude")
+  s <- data$schools[, intersect(keep, names(data$schools))]
   merge(m, s, by = "school_id", all.x = TRUE, sort = FALSE)
 }

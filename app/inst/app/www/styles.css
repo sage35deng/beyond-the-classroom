@@ -72,18 +72,26 @@ body { background: var(--btc-page); }
 /* ---- school tooltip (condensed bar chart) ---- */
 .btc-tip-label.leaflet-tooltip { padding: 0; border: 1px solid var(--btc-rule); border-radius: 8px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .14); }
-.btc-tip { width: 260px; padding: .55rem .7rem; font-size: .74rem; color: var(--btc-ink); white-space: normal; }
-.btc-tip-name { font-weight: 650; font-size: .82rem; }
-.btc-tip-meta { color: var(--btc-ink-3); margin-bottom: .35rem; }
-.btc-tip-row { display: grid; grid-template-columns: 7.4rem 1fr 2.4rem; align-items: center; gap: .4rem; margin: .12rem 0; }
-.btc-tip-row b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.btc-tip-gap { margin-top: .35rem; }
+.btc-tip { width: 370px; padding: .6rem .75rem; font-size: .74rem; color: var(--btc-ink); white-space: normal; }
+.btc-tip-name { font-weight: 650; font-size: .85rem; }
+.btc-tip-meta { color: var(--btc-ink-3); margin-bottom: .4rem; line-height: 1.35; }
+.btc-tip-row { display: grid; grid-template-columns: 7.3rem 1fr 2.4rem 2.6rem 2.9rem 2.9rem; align-items: center;
+  gap: .35rem; margin: .14rem 0; }
+.btc-tip-row > b, .btc-tip-row > span:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
+.btc-tip-row > b { font-weight: 650; }
+.btc-tip-on { color: var(--btc-ink-3); }
+.btc-tip-head { margin: 0 0 .15rem; font-size: .66rem; color: var(--btc-ink-3); line-height: 1.15;
+  align-items: end; }
+.btc-tip-head > span:nth-child(3) { text-align: right; }
+.btc-tip-gap { margin-top: .4rem; }
 .btc-tip-track { position: relative; height: 7px; background: var(--btc-grid); border-radius: 0 2px 2px 0; }
 .btc-tip-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; background: var(--btc-point); }
 .btc-tip-fill.context { opacity: .55; }
 .btc-tip-med { position: absolute; top: -3px; width: 2px; height: 13px; background: #6b6a66; }
-.btc-tip-foot { margin-top: .35rem; color: var(--btc-ink-3); display: flex; align-items: center; gap: .35rem; }
-.btc-tip-med-key { display: inline-block; width: 2px; height: 11px; background: #6b6a66; }
+.btc-tip-foot { margin-top: .45rem; padding-top: .35rem; border-top: 1px solid var(--btc-grid); color: var(--btc-ink-3);
+  font-size: .68rem; line-height: 1.4; }
+.btc-tip-foot b { font-weight: 600; color: var(--btc-ink-2); }
+.btc-tip-med-key { display: inline-block; width: 2px; height: 10px; background: #6b6a66; vertical-align: -1px; }
 
 /* ---- side panels ---- */
 .btc-panel .card-header { font-size: .92rem; }

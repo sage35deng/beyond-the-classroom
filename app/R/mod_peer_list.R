@@ -40,7 +40,7 @@ mod_peer_list_server <- function(id, state, data, config, hover) {
       shiny::req(p)
       c <- p$candidates
       tbl <- data.frame(school_id = c$school_id, name = c$name, city = c$municipality,
-                        value = c[[rule$variable]], diff = c$difference, result = c[[state$subject]])
+                        value = c[[rule$variable]], result = c[[state$subject]])
       click_js <- "function(rowInfo) { Shiny.setInputValue('%s', rowInfo.original.school_id, {priority: 'event'}) }"
       reactable::reactable(
         tbl, compact = TRUE, highlight = TRUE, sortable = TRUE, searchable = nrow(tbl) > 8, pagination = TRUE,
@@ -53,7 +53,6 @@ mod_peer_list_server <- function(id, state, data, config, hover) {
           city = reactable::colDef(name = "City", minWidth = 90),
           value = reactable::colDef(name = "Low inc.", align = "right", minWidth = 62,
                                     format = reactable::colFormat(suffix = "%")),
-          diff = reactable::colDef(name = "|Δ|", align = "right", minWidth = 40),
           result = reactable::colDef(name = label_of(config$subjects, state$subject), align = "right", minWidth = 70,
                                      format = reactable::colFormat(suffix = "%"))
         ),
