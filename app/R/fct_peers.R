@@ -53,6 +53,47 @@ peer_group <- function(data, year, subject, school_id, languages, rule, base_yea
   )
 }
 
+#' Schools to pick B from: every school with Grade 6 results in the comparison language(s), narrowed by any of
+#' three independent filters
+#'
+#' * `"income"`: low-income share within +/- `window` points of A's (the income-peer rule);
+#' * `"language"`: share whose first language is not English within +/- `window` points of A's;
+#' * `"region"`: in A's Discover Ontario region.
+#'
+#' With no filter every school is listed. A is excluded. Schools closest to A on the active similarity filters
+#' come first (sum of the absolute differences), then by name and school number.
+#' @param filters Any of "income", "language", "region".
+#' @return A list: `rows` (the schools), `a` (A's row, NULL if A has no row that year) and `ranges`, the
+#'   inclusive c(lo, hi) window of each similarity variable (NA where A has no value).
+#' @noRd
+peer_finder <- function(data, year, school_id, languages, filters, window,
+                        variables = c(income = "pct_low_income", language = "pct_first_lang_not_english")) {
+  rows <- school_year_rows(data, year)
+  a <- rows[rows$school_id == school_id, ]
+  a <- if (nrow(a) == 0) NULL else a[1, ]
+  ranges <- lapply(variables, function(v) {
+    base <- if (is.null(a)) NA_real_ else a[[v]]
+    c(base - window, base + window)
+  })
+  out <- rows[rows$has_g6_results & rows$school_id != school_id & rows$language %in% languages, ]
+  distance <- rep(0, nrow(out))
+  for (f in intersect(filters, names(variables))) {
+    v <- out[[variables[[f]]]]
+    r <- ranges[[f]]
+    keep <- !is.na(v) & !is.na(r[1]) & v >= r[1] & v <= r[2]
+    out <- out[keep, ]
+    distance <- distance[keep] + abs(v[keep] - mean(r))
+  }
+  if ("region" %in% filters) {
+    keep <- !is.null(a) & out$region_id %in% a$region_id
+    out <- out[keep, ]
+    distance <- distance[keep]
+  }
+  out <- out[order(distance, out$name, out$school_id, method = "radix"), ]
+  rownames(out) <- NULL
+  list(rows = out, a = a, ranges = ranges)
+}
+
 #' One year's school rows: measures joined to the fixed school facts (name, language, board ...).
 #' @noRd
 school_year_rows <- function(data, year) {

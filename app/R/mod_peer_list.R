@@ -1,7 +1,9 @@
-#' A's income peers (Figure 2 right, below the card): pick school B from here
+#' Find school B (Figure 2 right, below the card): every school in the comparison language(s), with three
+#' independent filters (similar low income, similar first-language share, same region)
 #'
-#' Ordered by |difference in the matching variable|, then name, then school number. Clicking a row sets
-#' it as B and opens the Compare tab.
+#' The income filter is on by default, so the list starts as A's income peers. Schools closest to A on the
+#' active similarity filters come first. Clicking a row sets it as B and opens the Compare tab. The filters only
+#' narrow this list: the income-peer median used in the card and the comet strips keeps the income rule.
 #' @noRd
 mod_peer_list_ui <- function(id) {
   ns <- shiny::NS(id)
@@ -12,38 +14,72 @@ mod_peer_list_ui <- function(id) {
 mod_peer_list_server <- function(id, state, data, config, hover) {
   shiny::moduleServer(id, function(input, output, session) {
     rule <- config$rules$peer
-    peers <- shiny::reactive({
+    filters <- shiny::reactiveVal("income")
+    shiny::observeEvent(input$filters, filters(input$filters %||% character(0)), ignoreNULL = FALSE,
+                        ignoreInit = TRUE)
+
+    found <- shiny::reactive({
       if (is.null(state$school_a)) return(NULL)
-      tryCatch(peer_group(data, state$year, state$subject, state$school_a, state$peer_languages, rule),
-               error = function(e) NULL)
+      peer_finder(data, state$year, state$school_a, state$peer_languages, filters(), rule$window)
     })
 
+    # the filter labels show A's own windows, so they depend on A and the year but not on which filters are on
     output$panel <- shiny::renderUI({
-      p <- peers()
-      if (is.null(p)) return(NULL)
-      var_label <- tolower(Filter(function(v) v$id == rule$variable, config$variables)[[1]]$short)
-      sub <- sprintf("%s %g–%g%% (A's value ±%d) · %s · %d schools, %d with a %s result · click a row to set it as B",
-                     var_label, p$lo, p$hi, rule$window, paste(state$peer_languages, collapse = " + "),
-                     nrow(p$candidates), p$n_valid, label_of(config$subjects, state$subject))
+      if (is.null(state$school_a) || is.null(state$year)) return(NULL)
+      f <- shiny::isolate(found())
+      a <- f$a
+      if (is.null(a)) return(NULL)
+      region <- data$regions$region[data$regions$region_id == a$region_id][1]
+      range_label <- function(what, r) {
+        if (is.na(r[1])) return(sprintf("Similar %s (A has no value)", what))
+        sprintf("Similar %s: %g–%g%% (A ±%d)", what, max(r[1], 0), min(r[2], 100), rule$window)
+      }
+      choices <- stats::setNames(
+        c("income", "language", "region"),
+        c(range_label("low income", f$ranges$income), range_label("first language not English", f$ranges$language),
+          sprintf("Same region: %s", region %||% "–"))
+      )
       bslib::card(
         class = "btc-panel",
         bslib::card_header(
-          shiny::strong("Income peers of A"),
-          shiny::div(class = "btc-sub-block", sub)
+          shiny::strong("Find a school B"),
+          shiny::div(class = "btc-sub-block", shiny::textOutput(session$ns("sub"), inline = TRUE))
         ),
-        bslib::card_body(fillable = FALSE, reactable::reactableOutput(session$ns("table")))
+        bslib::card_body(
+          fillable = FALSE,
+          shiny::div(
+            class = "btc-peer-filters",
+            shiny::checkboxGroupInput(session$ns("filters"), "Only show schools with", choices = choices,
+                                      selected = shiny::isolate(filters()), inline = TRUE)
+          ),
+          reactable::reactableOutput(session$ns("table"))
+        )
       )
     })
 
+    output$sub <- shiny::renderText({
+      f <- found()
+      shiny::req(f)
+      n_valid <- sum(!is.na(f$rows[[state$subject]]))
+      sprintf("%s · %s school%s, %s with a %s result · click a row to set it as B",
+              paste(state$peer_languages, collapse = " + "), format(nrow(f$rows), big.mark = ","),
+              if (nrow(f$rows) == 1) "" else "s",
+              format(n_valid, big.mark = ","), label_of(config$subjects, state$subject))
+    })
+
     output$table <- reactable::renderReactable({
-      p <- peers()
-      shiny::req(p)
-      c <- p$candidates
-      tbl <- data.frame(school_id = c$school_id, name = c$name, city = c$municipality,
-                        value = c[[rule$variable]], result = c[[state$subject]])
+      f <- found()
+      shiny::req(f)
+      r <- f$rows
+      tbl <- data.frame(school_id = r$school_id, name = r$name, city = r$municipality, income = r$pct_low_income,
+                        language = r$pct_first_lang_not_english, result = r[[state$subject]])
       click_js <- "function(rowInfo) { Shiny.setInputValue('%s', rowInfo.original.school_id, {priority: 'event'}) }"
+      pct <- function(name, width) {
+        reactable::colDef(name = name, align = "right", minWidth = width, na = "–",
+                          format = reactable::colFormat(suffix = "%"))
+      }
       reactable::reactable(
-        tbl, compact = TRUE, highlight = TRUE, sortable = TRUE, searchable = nrow(tbl) > 8, pagination = TRUE,
+        tbl, compact = TRUE, highlight = TRUE, sortable = TRUE, searchable = TRUE, pagination = TRUE,
         defaultPageSize = 8,
         onClick = reactable::JS(sprintf(click_js, session$ns("pick"))),
         rowStyle = function(i) if (identical(tbl$school_id[i], state$school_b)) list(fontWeight = 600) else NULL,
@@ -51,12 +87,11 @@ mod_peer_list_server <- function(id, state, data, config, hover) {
           school_id = reactable::colDef(show = FALSE),
           name = reactable::colDef(name = "School", minWidth = 190),
           city = reactable::colDef(name = "City", minWidth = 90),
-          value = reactable::colDef(name = "Low inc.", align = "right", minWidth = 62,
-                                    format = reactable::colFormat(suffix = "%")),
-          result = reactable::colDef(name = label_of(config$subjects, state$subject), align = "right", minWidth = 70,
-                                     format = reactable::colFormat(suffix = "%"))
+          income = pct("Low inc.", 62),
+          language = pct("Not English", 74),
+          result = pct(label_of(config$subjects, state$subject), 70)
         ),
-        language = reactable::reactableLang(searchPlaceholder = "Filter peers…")
+        language = reactable::reactableLang(searchPlaceholder = "Search schools…", noData = "No schools match")
       )
     })
 

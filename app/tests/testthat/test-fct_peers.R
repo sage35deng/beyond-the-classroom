@@ -63,3 +63,28 @@ test_that("candidates are ordered by income difference, then name, then school n
 test_that("a school without a value for the matching variable gives a clear error", {
   expect_error(peer_group(d, "2023-2024", "g6_math", "no-such-school", "English", rule), "no pct_low_income")
 })
+
+test_that("the peer finder lists every school without filters and narrows with each filter independently", {
+  yr <- "2023-2024"
+  all <- peer_finder(d, yr, a, "English", character(0), rule$window)
+  rows <- school_year_rows(d, yr)
+  expect_equal(nrow(all$rows), sum(rows$has_g6_results & rows$language == "English" & rows$school_id != a))
+  expect_false(a %in% all$rows$school_id)
+  expect_equal(all$rows$name, sort(all$rows$name, method = "radix"))         # no similarity filter: by name
+
+  inc <- peer_finder(d, yr, a, "English", "income", rule$window)
+  expect_equal(inc$ranges$income, c(23, 33))
+  expect_setequal(inc$rows$school_id, peers(yr, "English")$candidates$school_id)  # same set as the income peers
+  expect_true(all(diff(abs(inc$rows$pct_low_income - 28)) >= 0))           # closest first
+
+  lang <- peer_finder(d, yr, a, "English", "language", rule$window)
+  r <- lang$ranges$language
+  expect_true(all(lang$rows$pct_first_lang_not_english >= r[1] & lang$rows$pct_first_lang_not_english <= r[2]))
+
+  reg <- peer_finder(d, yr, a, "English", "region", rule$window)
+  expect_true(all(reg$rows$region_id == all$a$region_id))
+
+  both <- peer_finder(d, yr, a, "English", c("income", "language", "region"), rule$window)
+  expect_setequal(both$rows$school_id,
+                  Reduce(intersect, list(inc$rows$school_id, lang$rows$school_id, reg$rows$school_id)))
+})

@@ -168,3 +168,8 @@ body { background: var(--btc-page); }
 /* region profile: the "Show trend over time" switch under the sort buttons */
 .btc-trend-toggle .form-group, .btc-trend-toggle .shiny-input-container { margin: 0; }
 .btc-trend-toggle .form-check { margin: .35rem 0 0; font-size: .78rem; color: var(--btc-ink-2); min-height: 0; }
+
+/* ---- find school B: filters above the table ---- */
+.btc-peer-filters .form-group { margin-bottom: .4rem; }
+.btc-peer-filters .control-label { font-size: .74rem; color: var(--btc-ink-3); font-weight: 400; margin-bottom: .15rem; }
+.btc-peer-filters .checkbox-inline { font-size: .8rem; margin-right: .9rem; }
