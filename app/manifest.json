@@ -4657,7 +4657,7 @@
       "checksum": "47c7d07007a843921bfdf97975475552"
     },
     "R/mod_region_profile.R": {
-      "checksum": "335c91fd448018d450ae56ecb538ee34"
+      "checksum": "769f5b9a4c6f45bb9ddabb33b44b2f9b"
     },
     "R/mod_school_card.R": {
       "checksum": "681f29adcb105c7c3fd674ec86e82b56"
@@ -4669,7 +4669,7 @@
       "checksum": "19b668ac0f20996d7e61a1e3e1c4b81e"
     },
     "R/plot_profile.R": {
-      "checksum": "8b2c209e01323a78b84545a2bb4ae041"
+      "checksum": "0a2eda1c68c38d8c1bd4160e59fa707b"
     },
     "R/plot_ribbon.R": {
       "checksum": "c2fd6763bd5c0525fb0bab4ea993d1b5"

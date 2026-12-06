@@ -68,7 +68,7 @@ mod_region_profile_server <- function(id, state, data, config, hover) {
       tr <- if (show_trend()) area_trend(data, level(), r$area_id, state$subject) else NULL
       badges <- if (level() == "region") r$area_id else NULL
       p <- profile_plot(r, tr, ref(), ref_label(), config, badges)
-      girafe_btc(p, width = 6.4, height = 0.62 + 0.34 * nrow(r), cfg = config)
+      girafe_btc(p, width = 6.4, height = 0.79 + 0.34 * nrow(r), cfg = config)
     }) |>
       # the chart is the same for everyone who asks for the same view: draw it once per R process
       shiny::bindCache(state$subject, state$year, state$region_id, state$profile_sort, show_trend())

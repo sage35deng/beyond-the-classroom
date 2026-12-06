@@ -28,7 +28,14 @@ profile_plot <- function(rows, trend, ref, ref_label, cfg, badges = NULL) {
             fmt_signed(rows$gap_median))
   )
   rows$tip <- tip
-  ylim <- c(0.4, n + 0.6)
+  ylim <- c(0.4, n + 1.1)                     # a thin strip above the first row holds the reference labels
+  ref_tag <- if (identical(ref_label, "Ontario")) "Ontario" else "Region"
+  # "Ontario 87%" at the top of a dotted reference line, on whichever side has room
+  ref_text <- function(x, x_max, label) {
+    right <- x <= 0.6 * x_max
+    ggplot2::annotate("text", x = x + ifelse(right, 1, -1) * 0.015 * x_max, y = n + 0.83, label = label,
+                      hjust = ifelse(right, 0, 1), size = 2.5, colour = t$ink_2, fontface = "bold")
+  }
   base <- theme_btc(cfg, 9) + ggplot2::theme(
     axis.text.y = ggplot2::element_blank(), axis.title = ggplot2::element_blank(),
     panel.grid.major.y = ggplot2::element_blank(), plot.margin = ggplot2::margin(2, 4, 2, 4),
@@ -62,6 +69,7 @@ profile_plot <- function(rows, trend, ref, ref_label, cfg, badges = NULL) {
   # spread of school rates
   p_spread <- ggplot2::ggplot() + row_target(0, 100) +
     ggplot2::geom_vline(xintercept = ref$p50, colour = t$ink_3, linetype = "22", linewidth = 0.4) +
+    ref_text(ref$p50, 100, paste(ref_tag, fmt_pct(ref$p50))) +
     ggplot2::geom_rect(data = rows, ggplot2::aes(xmin = .data$p10, xmax = .data$p90, ymin = .data$pos - 0.1,
                                                  ymax = .data$pos + 0.1), fill = t$ribbon$outer) +
     ggplot2::geom_rect(data = rows, ggplot2::aes(xmin = .data$p25, xmax = .data$p75, ymin = .data$pos - 0.17,
@@ -78,6 +86,8 @@ profile_plot <- function(rows, trend, ref, ref_label, cfg, badges = NULL) {
   need_max <- max(10, ceiling(max(100 * rows$share_below, na.rm = TRUE) * 1.35))
   p_need <- ggplot2::ggplot() + row_target(0, need_max) +
     ggplot2::geom_vline(xintercept = 100 * ref$share_below, colour = t$ink_3, linetype = "22", linewidth = 0.4) +
+    ref_text(100 * ref$share_below, need_max,
+             paste(ref_tag, fmt_pct(100 * ref$share_below, if (ref$share_below < 0.1) 1 else 0))) +
     ggplot2::geom_rect(data = rows, ggplot2::aes(xmin = 0, xmax = pmax(100 * .data$share_below, 0.15),
                                                  ymin = .data$pos - 0.16, ymax = .data$pos + 0.16),
                        fill = t$need_bar) +
