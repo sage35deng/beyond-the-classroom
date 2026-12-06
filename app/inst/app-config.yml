@@ -1,0 +1,98 @@
+# Beyond the Classroom - app settings.
+# Most future changes happen in this file: add a subject or variable, change a rule, a colour, or which module
+# fills which panel. Values are read once at start-up by load_app_config() (R/fct_config.R) and checked by
+# validate_app_config(); a mistake here stops the app with a message that names the bad key.
+default:
+
+  # ---- What can be measured -------------------------------------------------------------------------------
+  subjects:                       # id = column name in the data contract (pipeline export)
+    - id: g6_reading
+      label: Reading
+      grade: 6
+    - id: g6_writing
+      label: Writing
+      grade: 6
+    - id: g6_math
+      label: Mathematics
+      grade: 6
+  default_subject: g6_reading
+
+  variables:                      # demographic variables offered on the expectation ribbon's x axis
+    - id: pct_low_income
+      label: Low-income households (%)
+      short: Low income
+      axis_max: 75                # the widest the x axis goes (max seen in any year: 72%); the chart zooms in to its data
+      axis_step: 15
+    - id: pct_parents_no_degree
+      label: Parents without a degree, diploma or certificate (%)
+      short: Parents no degree
+      axis_max: 75
+      axis_step: 15
+    - id: pct_first_lang_not_english
+      label: First language not English (%)
+      short: First lang. not English
+      axis_max: 100
+      axis_step: 25
+  default_variable: pct_low_income
+
+  school_profile:                 # demographic rows in the school tooltip and school cards (after the subjects)
+    - { id: pct_low_income, label: Low income }
+    - { id: pct_parents_no_degree, label: Parents no degree }
+    - { id: pct_first_lang_not_english, label: First lang. not English }
+    - { id: pct_gifted, label: Gifted }
+    - { id: pct_special_ed, label: Special education }
+
+  # ---- Rules shared by every view ------------------------------------------------------------------------
+  rules:
+    peer:
+      variable: pct_low_income    # peers are matched on this variable...
+      window: 5                   # ...within +/- this many percentage points (inclusive) of school A
+      languages: same_as_a        # default comparison language(s): same_as_a | English | French | both
+      min_peers: 15               # warn when fewer peers than this have a result
+    struggling_threshold: 50      # "schools below 50%" in the region profile
+    school_classes: [25, 50, 75]  # the map's four fixed classes: 0-<25, 25-<50, 50-<75, 75-100
+    ribbon_min_n: 15              # the expectation ribbon stops where fewer similar schools exist
+    # Zooming the map out past the current area goes up a level (city -> region -> Ontario's shaded regions).
+    # Each number is how many zoom steps past "the area just fits" that takes; one step = twice as wide.
+    zoom_out_to_go_up: { region: 1.25, city: 1.5 }
+
+  # ---- Look and feel (one place for every colour; ggplot, bslib and leaflet all read these) ----------------
+  theme:
+    font: '"Segoe UI", system-ui, -apple-system, sans-serif'
+    surface: "#fcfcfb"
+    page: "#eeede9"
+    panel: "#ffffff"
+    ink: "#0b0b0b"
+    ink_2: "#52514e"
+    ink_3: "#8a8984"
+    rule: "#e4e3de"
+    grid: "#ecebe7"
+    highlight_bg: "#eef5fe"
+    point: "#2a78d6"
+    school_a: "#eb6834"
+    school_b: "#1baf7a"
+    school_classes: ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]
+    region_ramp: ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
+    ribbon: { outer: "#cde2fb", inner: "#9ec5f4", line: "#184f95" }
+    diverging: { positive: "#2a78d6", negative: "#e34948" }
+    # map, "Schools below 50%" view. Regions: grey = Ontario's share, fewer struggling schools -> green, more -> red.
+    # Schools: below 50% -> red, 50% or more -> green, paler near 50%.
+    need_diverging: { better: "#1f8f5f", centre: "#cfcec9", worse: "#d1403a" }
+    need_bar: "#52514e"
+
+  # ---- Which module fills which panel (names must exist in R/registry.R) ----------------------------------
+  # A panel lists one or more modules, shown top to bottom. A panel can also depend on how far the user has
+  # drilled in (ontario / region / city).
+  layout:
+    explore:
+      left: [map]
+      right:
+        ontario: [region_profile]
+        region: [region_profile, school_table]
+        city: [expectation_ribbon, school_card_a, peer_list, school_table]
+    compare:
+      main: [comet_strips]
+      side: [school_card_a, school_card_b, comet_guide]
+
+production:
+  app_prod: yes

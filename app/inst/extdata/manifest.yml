@@ -1,0 +1,86 @@
+schema_version: 1
+built_at: 2026-12-06T13:59:58-0500
+built_with: R version 4.6.2 (2026-10-29 ucrt)
+sources:
+  schools: Ontario Ministry of Education, School information and student demographics
+    (ont-school-demo-info.csv)
+  boundaries: 'Statistics Canada, 2021 Census cartographic boundary files: census
+    subdivisions and divisions'
+  regions: Ontario Ministry of Tourism, Tourism regions list (data.ontario.ca/dataset/tourism-regions)
+years:
+- id: 2017-2018
+  label: 2017-18
+  carried_forward: no
+- id: 2018-2019
+  label: 2018-19
+  carried_forward: no
+- id: 2019-2020
+  label: 2019-20
+  carried_forward: yes
+- id: 2020-2021
+  label: 2020-21
+  carried_forward: yes
+- id: 2021-2022
+  label: 2021-22
+  carried_forward: no
+- id: 2022-2023
+  label: 2022-23
+  carried_forward: no
+- id: 2023-2024
+  label: 2023-24
+  carried_forward: no
+- id: 2024-2025
+  label: 2024-25
+  carried_forward: no
+subjects:
+- g6_reading
+- g6_writing
+- g6_math
+- g3_reading
+- g3_writing
+- g3_math
+demographics:
+- pct_low_income
+- pct_parents_no_degree
+- pct_first_lang_not_english
+- pct_gifted
+- pct_special_ed
+- pct_new_non_english_country
+rules_used:
+  peer:
+    variable: pct_low_income
+    window: 5
+    languages: same_as_a
+    min_peers: 15
+  struggling_threshold: 50
+  school_classes:
+  - 25
+  - 50
+  - 75
+  ribbon_min_n: 15
+  zoom_out_to_go_up:
+    region: 1.25
+    city: 1.5
+counts:
+  schools: 5106
+  measures: 39072
+  places: 577
+  regions: 15
+  summaries: 16050
+  ribbons: 14544
+files:
+  schools:
+    path: schools.parquet
+    md5: bdaa65bdb1206f52f062258976b8e8ce
+  measures:
+    path: measures.parquet
+    md5: 059940ada3e00dab5286e57cc45cd039
+  summaries:
+    path: summaries.parquet
+    md5: 9c7a7ff18f2df9b9627bf18c757c7671
+  ribbons:
+    path: ribbons.parquet
+    md5: 154c192d0177de5eec8cf0895a3c07f4
+  geo:
+    path: geo.gpkg
+    md5: b302ad9540508532b12010ec85ef3eb9

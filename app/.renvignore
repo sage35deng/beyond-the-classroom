@@ -1,0 +1,6 @@
+# golem's template helper scripts mention tools we don't use (devtools, usethis, rhub, covrpage, attachment).
+# Keep them as a reference, but don't let renv try to record those packages.
+dev/01_start.R
+dev/02_dev.R
+dev/03_deploy.R
+dev/run_dev.R

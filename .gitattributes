@@ -1,0 +1,7 @@
+# Store text files with LF line endings for everyone (Windows, Mac, Linux CI), so edits on different
+# computers don't rewrite every line. Binary files are left untouched.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.parquet binary
+*.gpkg binary

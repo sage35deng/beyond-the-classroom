@@ -1,0 +1,37 @@
+Loaded 39,072 rows x 36 cols from ont-school-demo-info.csv
+Enrolment 'SP' (suppressed) -> missing: 1,292 rows
+2023-2024 proportions rescaled x100: 58,849 cells (2 cells already on 0-100 scale left unchanged)
+2019-2020 EQAO results stored as proportions rescaled x100: 822 cells in 168 rows (English 4, French 164)
+2021-2022 EQAO results stored as proportions rescaled x100: 1,375 cells in 291 rows (English 9, French 282)
+2022-2023 EQAO results stored as proportions rescaled x100: 1,315 cells in 281 rows (English 12, French 269)
+Percentages outside 0-100 after fix: 0
+Municipality names standardised: 19,448 rows changed; 704 raw spellings -> 353 municipalities
+Missing coordinates: 177 rows; 25 filled from other years
+2019-2020: 100% of Grade 6 math rates identical to 2018-2019 -> flagged eqao_carried_forward
+2020-2021: 100% of Grade 6 math rates identical to 2018-2019 -> flagged eqao_carried_forward
+Rows with any Grade 6 EQAO result: 25,911 (all elementary: TRUE)
+Place/region assignment: 38,920 within place,    131 board (no address; region only),     21 listed municipality, 0 unassigned
+Polygon city matches the file's own municipality text for 96.2% of located rows
+
+Name matches outside their census division's usual region (21; genuine splits unless listed as collisions):
+  Central Frontenac (Frontenac): region 11, division default 9
+  North Frontenac (Frontenac): region 11, division default 9
+  Stirling-Rawdon (Hastings): region 11, division default 9
+  Centre Hastings (Hastings): region 11, division default 9
+  Tweed (Hastings): region 11, division default 9
+  Madoc (Hastings): region 11, division default 9
+  Tudor and Cashel (Hastings): region 11, division default 9
+  Limerick (Hastings): region 11, division default 9
+  Wollaston (Hastings): region 11, division default 9
+  Faraday (Hastings): region 11, division default 9
+  Bancroft (Hastings): region 11, division default 9
+  Carlow/Mayo (Hastings): region 11, division default 9
+  Hastings Highlands (Hastings): region 11, division default 9
+  Caledon (Peel): region 6, division default 5
+  South Algonquin (Nipissing): region 12, division default 13a
+  Powassan (Parry Sound): region 13a, division default 12
+  Callander (Parry Sound): region 13a, division default 12
+  Nipissing (Parry Sound): region 13a, division default 12
+  Opasatika (Cochrane): region 13b, division default 13a
+  Hearst (Cochrane): region 13b, division default 13a
+  Mattice-Val Côté (Cochrane): region 13b, division default 13a

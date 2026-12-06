@@ -1,0 +1,158 @@
+# Pipeline settings. Paths are relative to this folder (pipeline/).
+# Shared rules (peer window, "below 50%" threshold, ribbon minimum) are NOT repeated here: the pipeline reads them
+# from the app's own settings (paths$app_config), so the app and its precomputed data can never disagree.
+
+paths:
+  school_csv: ../data/raw/ont-school-demo-info.csv
+  tourism_csv: ../data/raw/tourism_regions_list.csv
+  csd_shp: "../Stats CAN Boundaries Download/Census Subdivision/lcsd000b21a_e/lcsd000b21a_e.shp"
+  cd_shp: "../Stats CAN Boundaries Download/Census Division/lcd_000b21a_e/lcd_000b21a_e.shp"
+  app_config: ../app/inst/app-config.yml
+  out_dir: ../app/inst/extdata          # the data contract the app reads
+  report_dir: reports                   # cleaning report + check results (small, committed)
+
+schema_version: 1
+
+# ---- Cleaning ---------------------------------------------------------------------------------------------------
+columns:                                # long source names -> short names used everywhere downstream
+  percentage_of_students_whose_first_language_is_not_english: pct_first_lang_not_english
+  percentage_of_students_whose_first_language_is_not_french: pct_first_lang_not_french
+  percentage_of_students_who_are_new_to_canada_from_a_non_english_speaking_country: pct_new_non_english_country
+  percentage_of_students_who_are_new_to_canada_from_a_non_french_speaking_country: pct_new_non_french_country
+  percentage_of_students_receiving_special_education_services: pct_special_ed
+  percentage_of_students_identified_as_gifted: pct_gifted
+  percentage_of_grade_3_students_achieving_the_provincial_standard_in_reading: g3_reading
+  percentage_of_grade_3_students_achieving_the_provincial_standard_in_writing: g3_writing
+  percentage_of_grade_3_students_achieving_the_provincial_standard_in_mathematics: g3_math
+  percentage_of_grade_6_students_achieving_the_provincial_standard_in_reading: g6_reading
+  percentage_of_grade_6_students_achieving_the_provincial_standard_in_writing: g6_writing
+  percentage_of_grade_6_students_achieving_the_provincial_standard_in_mathematics: g6_math
+  percentage_of_grade_9_students_achieving_the_provincial_standard_in_academic_mathematics: g9_academic_math
+  percentage_of_grade_9_students_achieving_the_provincial_standard_in_applied_mathematics: g9_applied_math
+  percentage_of_grade_9_students_achieving_the_provincial_standard_in_mathematics: g9_math
+  percentage_of_students_that_passed_the_grade_10_osslt_on_their_first_attempt: osslt_pass
+  percentage_of_school_aged_children_who_live_in_low_income_households: pct_low_income
+  percentage_of_students_whose_parents_have_no_degree_diploma_or_certificate: pct_parents_no_degree
+
+proportion_year: "2023-2024"            # the year stored as 0-1 proportions instead of 0-100
+result_columns: "^(g[369]_|osslt)"      # EQAO results: in other years a value in (0, 1] is a proportion (x100)
+carried_forward_years: ["2019-2020", "2020-2021"]   # EQAO cancelled (COVID); 2018-19 results repeated
+municipality_typos:
+  "Brudenell, Lynoch and Raglan": "Brudenell, Lyndoch and Raglan"
+
+# ---- What the app gets ------------------------------------------------------------------------------------------
+subjects: [g6_reading, g6_writing, g6_math, g3_reading, g3_writing, g3_math]   # summaries + ribbons computed for these
+demographics: [pct_low_income, pct_parents_no_degree, pct_first_lang_not_english, pct_gifted, pct_special_ed,
+               pct_new_non_english_country]
+
+# ---- Geography: census subdivisions -> places -> Discover Ontario tourism regions ---------------------------------
+geometry:
+  display_interval_m: 300               # simplification for the map (shared edges stay shared)
+
+region_names:
+  "1": Southwestern Ontario
+  "2": Niagara Region
+  "3": Hamilton, Halton and Brant
+  "4": Huron, Perth, Waterloo and Wellington
+  "5": Greater Toronto Area
+  "6": York, Durham and Headwaters
+  "7": Bruce, Grey and Simcoe
+  "8": Kawarthas and Northumberland
+  "9": Southeastern Ontario
+  "10": Ottawa Region
+  "11": Haliburton Highlands to the Ottawa Valley
+  "12": Algonquin Park, Muskoka and Parry Sound
+  "13a": Northeastern Ontario
+  "13b": Sault Ste. Marie and Algoma
+  "13c": Northwest Ontario
+region_short:
+  "1": Southwest
+  "2": Niagara
+  "3": Hamilton-Halton-Brant
+  "4": Huron-Perth-Waterloo-Wellington
+  "5": Greater Toronto
+  "6": York-Durham-Headwaters
+  "7": Bruce-Grey-Simcoe
+  "8": Kawarthas-Northumberland
+  "9": Southeast
+  "10": Ottawa
+  "11": Haliburton-Ottawa Valley
+  "12": Algonquin-Muskoka-Parry Sound
+  "13a": Northeast
+  "13b": Algoma
+  "13c": Northwest
+
+cd_default_region:                      # census division -> region, when a place's name is not in the tourism list
+  "3501": "9"
+  "3502": "9"
+  "3506": "10"
+  "3507": "9"
+  "3509": "11"
+  "3510": "9"
+  "3511": "9"
+  "3512": "9"
+  "3513": "9"
+  "3514": "8"
+  "3515": "8"
+  "3516": "8"
+  "3518": "6"
+  "3519": "6"
+  "3520": "5"
+  "3521": "5"
+  "3522": "6"
+  "3523": "4"
+  "3524": "3"
+  "3525": "3"
+  "3526": "2"
+  "3528": "1"
+  "3529": "3"
+  "3530": "4"
+  "3531": "4"
+  "3532": "1"
+  "3534": "1"
+  "3536": "1"
+  "3537": "1"
+  "3538": "1"
+  "3539": "1"
+  "3540": "4"
+  "3541": "7"
+  "3542": "7"
+  "3543": "7"
+  "3544": "12"
+  "3546": "11"
+  "3547": "11"
+  "3548": "13a"
+  "3549": "12"
+  "3551": "13a"
+  "3552": "13a"
+  "3553": "13a"
+  "3554": "13a"
+  "3556": "13a"
+  "3557": "13b"
+  "3558": "13c"
+  "3559": "13c"
+  "3560": "13c"
+
+name_aliases:                           # census name (normalised) -> name used in the tourism list
+  tiny: tiny township
+  greater napanee: napanee
+  the nation: nation
+
+name_collisions:                        # a listed name that belongs to a DIFFERENT place: "name|census division" -> region
+  "hamilton|3514": "8"                  # Hamilton Township (Northumberland), not Hamilton city
+  "mapleton|3523": "4"
+  "enniskillen|3538": "1"
+  "hudson|3554": "13a"                  # the listed Hudson is near Sioux Lookout
+  "hilton|3557": "13b"                  # the listed Hilton is in Northumberland
+  "st joseph|3557": "13b"               # the listed St. Joseph is in Huron County
+  "poplar hill|3560": "13c"             # the listed Poplar Hill is in Middlesex
+
+special_places:                         # census subdivision -> fixed region and display name
+  "3548091":
+    region: "12"
+    name: Algonquin Park (unorganized south Nipissing)
+
+place_kinds:                            # census subdivision type -> kind of place
+  IRI: reserve
+  "S-É": reserve
+  "NO": unorganized                     # quoted: YAML would read a bare NO as false

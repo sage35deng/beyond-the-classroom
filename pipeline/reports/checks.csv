@@ -1,0 +1,18 @@
+check,expected,actual,pass
+percentages outside 0-100,0,0,TRUE
+EQAO results still stored as proportions (0 < value <= 1),0,0,TRUE
+"2019-20 Grade 6 math identical to 2018-19 (share, at least 0.99)",1,1,TRUE
+census subdivisions (places) in Ontario,577,577,TRUE
+places without a region,0,0,TRUE
+school rows without a region,0,0,TRUE
+located rows outside every place (snapped to nearest),0,0,TRUE
+regions with at least one place,15,15,TRUE
+A math 2023-24 / 2024-25,15 / 14,15 / 14,TRUE
+B math 2023-24 / 2024-25,24 / 28,24 / 28,TRUE
+A low income 2023-24 (peer window centre),28,28,TRUE
+"peers of A, English, 2023-2024: valid n / median",79 / 26,79 / 26,TRUE
+"peers of A, English, 2024-2025: valid n / median",86 / 32,86 / 32,TRUE
+"peers of A, English+French, 2023-2024: valid n / median",84 / 26.5,84 / 26.5,TRUE
+"peers of A, English+French, 2024-2025: valid n / median",92 / 33,92 / 33,TRUE
+typical Math 2023-24 at 5% / 35% low income,50 / 22,50 / 22,TRUE
+Reading 2024-25 gap vs similar: Northeast / Niagara,-7 / 8,-7 / 8,TRUE

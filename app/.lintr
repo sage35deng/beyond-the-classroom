@@ -1,0 +1,9 @@
+linters: linters_with_defaults(
+    line_length_linter(120),
+    object_name_linter(styles = c("snake_case", "SNAKE_CASE", "symbols")),
+    indentation_linter(indent = 2L),
+    commented_code_linter = NULL,
+    object_usage_linter = NULL      # can't see functions defined in other package files; tests catch those
+  )
+exclusions: list("dev", "tests/testthat/_snaps")
+encoding: "UTF-8"

@@ -1,0 +1,38 @@
+Package: btcexplorer
+Title: Beyond the Classroom: Ontario School Achievement Explorer
+Version: 0.0.0.9000
+Authors@R: person("Beyond the Classroom authors", role = c("aut", "cre"))
+Description: Interactive Shiny app for exploring Grade 6 EQAO results of
+    Ontario schools by Discover Ontario tourism region and city, compared with
+    schools in similar socioeconomic settings.
+License: MIT + file LICENSE
+Imports:
+    arrow,
+    bslib (>= 0.8.0),
+    config,
+    ggiraph,
+    ggplot2,
+    golem,
+    grDevices,
+    htmltools,
+    htmlwidgets,
+    leaflet,
+    patchwork,
+    reactable,
+    sf,
+    shiny (>= 1.8.0),
+    shinyWidgets,
+    stats,
+    stringi,
+    tools,
+    utils,
+    yaml
+Suggests:
+    pkgload,
+    shinytest2,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
