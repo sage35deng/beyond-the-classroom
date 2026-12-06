@@ -44,10 +44,10 @@ school_card_server <- function(which) {
         subj_label <- label_of(config$subjects, state$subject)
         value <- rec[[state$subject]]
         gap_html <- if (which == "a" && !is.null(p) && !is.na(p$gap)) {
-          sprintf("%s: <b>%s</b> · income peers %s · <b>%s pts</b> · %s percentile of %d", subj_label,
+          sprintf("%s: <b>%s</b> · income peers %s · <b>%s%%</b> · %s percentile of %d", subj_label,
                   fmt_pct(value), fmt_pct(p$median), fmt_signed(p$gap), ordinal(p$percentile), p$n_valid)
         } else if (which == "b" && !is.null(p) && !is.na(value)) {
-          sprintf("%s: <b>%s</b> · vs A's peers <b>%s pts</b>", subj_label, fmt_pct(value),
+          sprintf("%s: <b>%s</b> · vs A's peers <b>%s%%</b>", subj_label, fmt_pct(value),
                   fmt_signed(value - p$median))
         }
         gap_line <- if (!is.null(gap_html)) shiny::div(class = "btc-card-gap", shiny::HTML(gap_html))

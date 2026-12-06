@@ -4612,7 +4612,7 @@
       "checksum": "e3c6071801b475ff4abfac2de94bb2ed"
     },
     "R/fct_colours.R": {
-      "checksum": "121cf7f83ae7151889a7b83c91bf2ea7"
+      "checksum": "453c928fc3f2c47eb0d60300206ba18b"
     },
     "R/fct_comets.R": {
       "checksum": "b7f54d2aa2c45dd01d49ea478ddeb013"
@@ -4639,16 +4639,16 @@
       "checksum": "f791155e78b23a97f3b3ea6d078cf938"
     },
     "R/mod_comet_strips.R": {
-      "checksum": "2b8d777a0cbee79c69a2aa42f9f04690"
+      "checksum": "6a9ea2957b39df905414446232e0375e"
     },
     "R/mod_controls.R": {
       "checksum": "bdee050df05f96d1782cd32cac5c7f2e"
     },
     "R/mod_expectation_ribbon.R": {
-      "checksum": "05348482242b55b97fb7664863c1ad47"
+      "checksum": "f980710cf54f5a33ff74d1d3d209c624"
     },
     "R/mod_map.R": {
-      "checksum": "7209256c0dbbab264ddb065a68b3d011"
+      "checksum": "31a08fef07683bef04f4e1e39688001e"
     },
     "R/mod_peer_list.R": {
       "checksum": "dae9c4173c7050915f3387c916aa1479"
@@ -4657,19 +4657,19 @@
       "checksum": "47c7d07007a843921bfdf97975475552"
     },
     "R/mod_region_profile.R": {
-      "checksum": "769f5b9a4c6f45bb9ddabb33b44b2f9b"
+      "checksum": "ae4a6f4d1492f657cabe83e99fb4a02b"
     },
     "R/mod_school_card.R": {
-      "checksum": "681f29adcb105c7c3fd674ec86e82b56"
+      "checksum": "049d50a8a047e76e5f539a24780976e3"
     },
     "R/mod_school_table.R": {
       "checksum": "8ae346afc48c775684246e95eff603bb"
     },
     "R/plot_comets.R": {
-      "checksum": "19b668ac0f20996d7e61a1e3e1c4b81e"
+      "checksum": "abbe0b27c15ab7c74960a8d033558bef"
     },
     "R/plot_profile.R": {
-      "checksum": "0a2eda1c68c38d8c1bd4160e59fa707b"
+      "checksum": "3f597351d9f128acc0a413df845acbb2"
     },
     "R/plot_ribbon.R": {
       "checksum": "c2fd6763bd5c0525fb0bab4ea993d1b5"

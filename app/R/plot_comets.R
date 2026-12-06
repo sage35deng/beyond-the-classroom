@@ -150,7 +150,7 @@ comet_ledger <- function(strips, centre, y_lim, cd, cfg) {
     l
   }))
   marker <- rows[rows$key != "ab", ]
-  head_title <- sprintf("%s → %s · gaps in points", fmt_year_short(cd$from), fmt_year_short(cd$to))
+  head_title <- sprintf("%s → %s · gaps in %%", fmt_year_short(cd$from), fmt_year_short(cd$to))
   focus_rows <- vapply(strips, function(s) identical(s$focus, TRUE), TRUE)
   p <- ggplot2::ggplot(rows)
   if (any(focus_rows)) {

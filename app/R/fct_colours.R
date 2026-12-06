@@ -39,7 +39,7 @@ area_colour_scale <- function(values, measure, theme, threshold = 50, centre = N
               grDevices::colorRampPalette(c(mid, pos))(3)[2], pos)
     breaks <- c(-4.5, -1.5, 1.5, 4.5)                          # gap in points
     idx <- findInterval(values, breaks) + 1
-    labels <- c("≤ -5 pts", "-4 to -2", "-1 to +1", "+2 to +4", "≥ +5 pts")
+    labels <- c("≤ -5%", "-4 to -2%", "-1 to +1%", "+2 to +4%", "≥ +5%")
     title <- "Gap vs similar settings"
   }
   fill <- ifelse(is.na(values), na, cols[idx])
@@ -63,14 +63,14 @@ need_colour_scale <- function(values, centre, theme, threshold = 50) {
   cols <- need_ramp(theme)
   edges <- c(-3, -2, -1, 1, 2, 3) * step
   idx <- findInterval(dev, edges) + 1
-  pts <- function(x) sprintf("%g", x)
-  labels <- c(sprintf("%s pts or more below", pts(3 * step)),
-              sprintf("%s–%s pts below", pts(2 * step), pts(3 * step)),
-              sprintf("%s–%s pts below", pts(step), pts(2 * step)),
-              sprintf("within %s pts of Ontario", pts(step)),
-              sprintf("%s–%s pts above", pts(step), pts(2 * step)),
-              sprintf("%s–%s pts above", pts(2 * step), pts(3 * step)),
-              sprintf("%s pts or more above", pts(3 * step)))
+  num <- function(x) sprintf("%g", x)
+  labels <- c(sprintf("%s%% or more below", num(3 * step)),
+              sprintf("%s–%s%% below", num(2 * step), num(3 * step)),
+              sprintf("%s–%s%% below", num(step), num(2 * step)),
+              sprintf("within %s%% of Ontario", num(step)),
+              sprintf("%s–%s%% above", num(step), num(2 * step)),
+              sprintf("%s–%s%% above", num(2 * step), num(3 * step)),
+              sprintf("%s%% or more above", num(3 * step)))
   # drop classes that need a share below 0% or above 100% of schools
   lo <- c(-Inf, edges) / 100 + centre
   hi <- c(edges, Inf) / 100 + centre
@@ -124,7 +124,7 @@ school_gap_colours <- function(values, theme) {
   cols <- c(neg, grDevices::colorRampPalette(c(neg, mid))(3)[2], mid,
             grDevices::colorRampPalette(c(mid, pos))(3)[2], pos)
   idx <- findInterval(values, c(-14.5, -4.5, 4.5, 14.5)) + 1
-  labels <- c("≤ −15 pts", "−14 to −5", "−4 to +4", "+5 to +14", "≥ +15 pts")
+  labels <- c("≤ −15%", "−14 to −5%", "−4 to +4%", "+5 to +14%", "≥ +15%")
   list(
     fill = ifelse(is.na(values), "#ffffff", cols[idx]),
     stroke = ifelse(is.na(values), "#6b6a66", ifelse(idx == 3, "#9a9993", "#ffffff")),

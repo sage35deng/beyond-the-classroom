@@ -104,7 +104,7 @@ big_group_note <- function(cd, window, at_least = 300) {
   n <- max(vapply(cd$strips, function(s) s$n_to, 0))
   if (n < at_least) return(NULL)
   shiny::div(class = "btc-info", sprintf(paste(
-    "A's income peers are a large group (%s schools): low-income shares are reported in 5-point steps and most",
-    "schools are at 0–10%%, so the ±%d-point window takes in much of the province. The dots are packed to fit."
+    "A's income peers are a large group (%s schools): low-income shares are reported in steps of 5%% and most",
+    "schools are at 0–10%%, so the ±%d%% window takes in much of the province. The dots are packed to fit."
   ), format(n, big.mark = ","), window))
 }

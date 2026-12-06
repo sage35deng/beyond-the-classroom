@@ -78,7 +78,7 @@ mod_region_profile_server <- function(id, state, data, config, hover) {
       text <- paste0(
         "Dotted lines: %s (school median %s; %s of schools below %d%%). ",
         "¹ Each school's rate minus the typical rate of same-language schools with a similar low-income ",
-        "share (±%d pts); the row shows the median gap. <b class='btc-pos'>Blue</b> = better than similar ",
+        "share (±%d%%); the row shows the median gap. <b class='btc-pos'>Blue</b> = better than similar ",
         "settings, <b class='btc-neg'>red</b> = worse.",
         if (show_trend()) " Trend: hollow points = repeated 2018–19 results."
       )

@@ -41,7 +41,7 @@ mod_expectation_ribbon_server <- function(id, state, data, config, hover) {
       where <- utils::tail(breadcrumb(data, state$region_id, state$place_id)$label, 1)
       lang <- switch(language_set_key(languages()), both = "English- and French-language",
                      English = "English-language", French = "French-language")
-      sub <- sprintf(paste("%s · Grade 6 %s · ribbon = %s Ontario schools with a similar %s (±%d pts)",
+      sub <- sprintf(paste("%s · Grade 6 %s · ribbon = %s Ontario schools with a similar %s (±%d%%)",
                            "· dots = the %d schools here"),
                      fmt_year(state$year), label_of(config$subjects, state$subject), lang, tolower(var_info()$short),
                      rule$window, nrow(local()))
@@ -80,10 +80,10 @@ mod_expectation_ribbon_server <- function(id, state, data, config, hover) {
       label <- if (is.na(y)) {
         "A: no result"
       } else if (matching && !is.null(p) && !is.na(p$median)) {
-        sprintf("A: %s\n%s pts vs typical (%s)\n%s percentile of %d peers", fmt_pct(y), fmt_signed(y - p$median),
+        sprintf("A: %s\n%s%% vs typical (%s)\n%s percentile of %d peers", fmt_pct(y), fmt_signed(y - p$median),
                 fmt_pct(p$median), ordinal(p$percentile), p$n_valid)
       } else {
-        sprintf("A: %s\n%s pts vs typical (%s)", fmt_pct(y), fmt_signed(y - typical), fmt_pct(typical))
+        sprintf("A: %s\n%s%% vs typical (%s)", fmt_pct(y), fmt_signed(y - typical), fmt_pct(typical))
       }
       list(x = x, y = y, typical = if (matching && !is.null(p)) p$median else typical, label = label,
            lo = if (matching && !is.null(p)) p$lo else NULL, hi = if (matching && !is.null(p)) p$hi else NULL)

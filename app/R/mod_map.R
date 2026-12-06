@@ -65,7 +65,7 @@ mod_map_server <- function(id, state, data, config, hover) {
       fill <- if (drilled) ifelse(regions$region_id == state$region_id, "#ffffff", theme$grid) else scale$fill
       value_txt <- switch(state$map_measure, median = fmt_pct(vals),
                           need = sprintf("%s (Ontario %s)", fmt_pct(100 * vals, 1), fmt_pct(100 * ontario_need, 1)),
-                          resid = paste(fmt_signed(vals), "pts"))
+                          resid = paste0(fmt_signed(vals), "%"))
       legend_sub <- fmt_year(state$year)
       if (identical(state$map_measure, "need")) {
         legend_sub <- sprintf("%s · Ontario: %s of schools<br>red = more than Ontario, green = fewer", legend_sub,

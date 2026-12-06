@@ -32,7 +32,7 @@ test_that("schools below 50% are coloured against Ontario: grey near it, green b
   expect_true(s$fill[2] != pal$better && s$fill[2] != pal$centre)        # 5-10 below: a paler green
   expect_true(s$fill[5] != pal$worse && s$fill[5] != pal$centre)        # 5-10 above: a paler red
   expect_length(s$colours, 7)
-  expect_equal(s$labels[c(1, 4, 7)], c("15 pts or more above", "within 5 pts of Ontario", "15 pts or more below"))
+  expect_equal(s$labels[c(1, 4, 7)], c("15% or more above", "within 5% of Ontario", "15% or more below"))
   # reading-like: ~1% of schools below 50%; the same 7 colours spread over a much smaller step
   r <- area_colour_scale(c(0, 0, .004, .01, .02, .03, .07), "need", cfg$theme, centre = .008)
   expect_equal(r$step, 1)
@@ -85,5 +85,5 @@ test_that("in the gap view a school is coloured by its own gap: red below simila
   expect_equal(col$fill[3], col$fill[4])                                 # within 4 pts: the pale centre
   expect_false(col$fill[2] %in% c(col$fill[1], col$fill[3]))
   expect_equal(col$fill[7], "#ffffff")                                   # no result / too few similar schools
-  expect_equal(col$labels, c("≥ +15 pts", "+5 to +14", "−4 to +4", "−14 to −5", "≤ −15 pts"))
+  expect_equal(col$labels, c("≥ +15%", "+5 to +14%", "−4 to +4%", "−14 to −5%", "≤ −15%"))
 })

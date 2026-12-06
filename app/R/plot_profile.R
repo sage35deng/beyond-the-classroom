@@ -23,7 +23,7 @@ profile_plot <- function(rows, trend, ref, ref_label, cfg, badges = NULL) {
     paste0("<div class='btc-tip'><div class='btc-tip-name'>%s</div>",
            "<div class='btc-tip-meta'>%d schools with results</div>%s</div>"),
     htmltools::htmlEscape(rows$name), rows$n,
-    sprintf("Median %s &middot; middle 50%%: %s–%s<br>Below %d%%: %s &middot; gap vs similar: %s pts",
+    sprintf("Median %s &middot; middle 50%%: %s–%s<br>Below %d%%: %s &middot; gap vs similar: %s%%",
             fmt_pct(rows$p50), fmt_pct(rows$p25), fmt_pct(rows$p75), thr, fmt_pct(100 * rows$share_below, 1),
             fmt_signed(rows$gap_median))
   )
@@ -115,7 +115,7 @@ profile_plot <- function(rows, trend, ref, ref_label, cfg, badges = NULL) {
                                 labels = function(x) ifelse(x > 0, paste0("+", x), as.character(x)),
                                 expand = c(0, 0)) +
     ggplot2::scale_y_continuous(limits = ylim, expand = c(0, 0)) +
-    ggplot2::labs(title = "vs similar¹", subtitle = "median gap, pts") + base
+    ggplot2::labs(title = "vs similar¹", subtitle = "median gap, %") + base
 
   if (is.null(trend)) {
     return(patchwork::wrap_plots(p_name, p_spread, p_need, p_gap, nrow = 1, widths = c(2.5, 2.3, 1, 1.25)))
