@@ -7,7 +7,8 @@
 #' @param a,b School ids (b may be NULL).
 #' @return list(from, to, lo, hi, base, strips = list per subject of:
 #'   subject, n_from, n_to, field (school_id, name, value, x, y offset), comets (who, from, to),
-#'   ledger (key, label, from, to)). NULL when A has no matching-variable value in `from`.
+#'   ledger (key, label, from, to): the results of A, the peer median and B).
+#'   NULL when A has no matching-variable value in `from`.
 #' @noRd
 comet_data <- function(data, from, to, subjects, a, b, languages, rule) {
   first <- tryCatch(peer_group(data, from, subjects[1], a, languages, rule, base_year = from), error = function(e) NULL)
@@ -33,11 +34,12 @@ comet_data <- function(data, from, to, subjects, a, b, languages, rule) {
     comets <- data.frame(who = c("peers", "a", "b"), from = c(pf$median, a_from, b_from),
                          to = c(pt$median, a_to, b_to))
     if (is.null(b)) comets <- comets[comets$who != "b", ]
+    # the ledger lists the plain results (in the strip's order: A above, the peer median, B below)
     ledger <- data.frame(
-      key = c("peers", "a", "b", "ab"),
-      label = c("Peer median", "A − peers", "B − peers", "A − B"),
-      from = c(pf$median, a_from - pf$median, b_from - pf$median, a_from - b_from),
-      to = c(pt$median, a_to - pt$median, b_to - pt$median, a_to - b_to)
+      key = c("a", "peers", "b"),
+      label = c("School A", "Peer median", "School B"),
+      from = c(a_from, pf$median, b_from),
+      to = c(a_to, pt$median, b_to)
     )
     list(subject = s, n_from = pf$n_valid, n_to = pt$n_valid, small = pt$small, field = field, comets = comets,
          ledger = ledger)
@@ -70,13 +72,11 @@ comet_summary <- function(cd, subject_labels, fmt_year_fn = fmt_year) {
   lines <- vapply(cd$strips, function(st) {
     l <- st$ledger
     get <- function(key, col) l[[col]][l$key == key]
-    txt <- sprintf("%s: peer median %s to %s; A minus peers %s to %s", subject_labels[[st$subject]],
-                   fmt_pct(get("peers", "from")), fmt_pct(get("peers", "to")),
-                   fmt_signed(get("a", "from")), fmt_signed(get("a", "to")))
+    txt <- sprintf("%s: A %s to %s; peer median %s to %s", subject_labels[[st$subject]],
+                   fmt_pct(get("a", "from")), fmt_pct(get("a", "to")),
+                   fmt_pct(get("peers", "from")), fmt_pct(get("peers", "to")))
     if (!is.na(get("b", "to")) || !is.na(get("b", "from"))) {
-      txt <- paste0(txt, sprintf("; B minus peers %s to %s; A minus B %s to %s", fmt_signed(get("b", "from")),
-                                 fmt_signed(get("b", "to")), fmt_signed(get("ab", "from")),
-                                 fmt_signed(get("ab", "to"))))
+      txt <- paste0(txt, sprintf("; B %s to %s", fmt_pct(get("b", "from")), fmt_pct(get("b", "to"))))
     }
     paste0(txt, ".")
   }, "")

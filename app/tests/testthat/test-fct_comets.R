@@ -8,13 +8,14 @@ test_that("comet data reproduces the worked example (Queen Victoria vs Valley Pa
   math <- cd$strips$g6_math
   expect_equal(c(math$n_from, math$n_to), c(79, 86))
   l <- math$ledger
-  expect_equal(l$from, c(26, -11, -2, -9))
-  expect_equal(l$to, c(32, -18, -4, -14))
+  expect_equal(l$key, c("a", "peers", "b"))
+  expect_equal(l$from, c(15, 26, 24))                   # plain results, not gaps to the peer median
+  expect_equal(l$to, c(14, 32, 28))
   expect_equal(math$comets$from[math$comets$who == "a"], 15)
   expect_equal(math$comets$to[math$comets$who == "b"], 28)
   read <- cd$strips$g6_reading$ledger
-  expect_equal(read$from, c(67, 3, -20, 23))
-  expect_equal(read$to, c(76, -12, -16, 4))
+  expect_equal(read$from, c(70, 67, 47))
+  expect_equal(read$to, c(64, 76, 60))
   # B is drawn as its own comet, not as a peer dot
   expect_false("569135" %in% math$field$school_id)
   expect_equal(nrow(math$field), math$n_to - 1)
@@ -25,7 +26,7 @@ test_that("comet data works without B and returns NULL when A has no matching va
   cfg <- load_app_config()
   cd <- comet_data(d, "2023-2024", "2024-2025", subjects(cfg), "548172", NULL, "English", cfg$rules$peer)
   expect_setequal(cd$strips$g6_math$comets$who, c("peers", "a"))
-  expect_true(all(is.na(cd$strips$g6_math$ledger$to[3:4])))
+  expect_true(is.na(cd$strips$g6_math$ledger$to[3]))
   expect_null(comet_data(d, "2023-2024", "2024-2025", subjects(cfg), "no-such-school", NULL, "English",
                          cfg$rules$peer))
 })
@@ -38,7 +39,7 @@ test_that("dots in the same bin stack alternately above and below the centre lin
   expect_equal(nrow(dot_stack(numeric(0))), 0)
 })
 
-test_that("the comet plot builds, and the summary states the gaps", {
+test_that("the comet plot builds, and the summary states the results", {
   d <- load_app_data()
   cfg <- load_app_config()
   subj <- subjects(cfg)
@@ -48,8 +49,8 @@ test_that("the comet plot builds, and the summary states the gaps", {
   expect_s3_class(p, "patchwork")
   expect_no_error(patchwork::patchworkGrob(p))
   txt <- comet_summary(cd, labs)
-  expect_match(txt, "Mathematics: peer median 26% to 32%; A minus peers −11 to −18", fixed = TRUE)
-  expect_match(txt, "A minus B −9 to −14", fixed = TRUE)
+  expect_match(txt, "Mathematics: A 15% to 14%; peer median 26% to 32%; B 24% to 28%.", fixed = TRUE)
+  expect_no_match(txt, "minus")
   expect_equal(fmt_year_short("2023-2024"), "’23–24")
 })
 

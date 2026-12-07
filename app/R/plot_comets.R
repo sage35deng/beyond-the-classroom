@@ -2,7 +2,7 @@
 #'
 #' Each strip: A's income peers as stacked dots (results in the `to` year), and three comets from `from` (hollow
 #' tail) to `to` (solid head): A above the dots, B below, the peer median (diamond) on the centre line. The ledger
-#' repeats the numbers: peer median, A - peers, B - peers, A - B, each "from -> to".
+#' repeats the numbers as plain results, "from -> to": A, the peer median and B, level with their comets.
 #'
 #' @param cd `comet_data()` output.
 #' @param tips Tooltip HTML for the peer dots, named by school_id.
@@ -138,19 +138,19 @@ comet_plot <- function(cd, tips, labels, focus, cfg) {
   p + comet_ledger(strips, centre, y_lim, cd, cfg) + patchwork::plot_layout(widths = c(3.1, 1))
 }
 
-#' The ledger beside the strips: four lines per subject, "from -> to", the `to` value bold.
+#' The ledger beside the strips: A, the peer median and B per subject, "from -> to", the `to` value bold.
 #' @noRd
 comet_ledger <- function(strips, centre, y_lim, cd, cfg) {
   t <- cfg$theme
   rows <- do.call(rbind, lapply(strips, function(s) {
     l <- s$st$ledger
-    l$y <- s$yc + c(0.95, 0.32, -0.32, -0.95)
-    l$from_txt <- ifelse(l$key == "peers", fmt_pct(l$from), fmt_signed(l$from))
-    l$to_txt <- ifelse(l$key == "peers", fmt_pct(l$to), fmt_signed(l$to))
-    l
+    l$y <- s$yc + c(a = 1.15, peers = 0, b = -1.15)[l$key]       # level with each comet in the strip
+    l$from_txt <- fmt_pct(l$from)
+    l$to_txt <- fmt_pct(l$to)
+    l[!(l$key == "b" & is.na(l$from) & is.na(l$to)), ]
   }))
-  marker <- rows[rows$key != "ab", ]
-  head_title <- sprintf("%s → %s · gaps in %%", fmt_year_short(cd$from), fmt_year_short(cd$to))
+  marker <- rows
+  head_title <- sprintf("%s → %s · %% at standard", fmt_year_short(cd$from), fmt_year_short(cd$to))
   focus_rows <- vapply(strips, function(s) identical(s$focus, TRUE), TRUE)
   p <- ggplot2::ggplot(rows)
   if (any(focus_rows)) {
